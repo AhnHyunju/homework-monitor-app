@@ -301,10 +301,12 @@
                         // 3. 만약 빨간 불(warning)이 켜져 있다면? -> 초록불로 끄기!
                         if (dot.classList.contains('warning')) {
                               dot.classList.remove('warning');
-                              this.style.color = '#334155'; // 글자색 원래대로
+                              // [수정] 학생 이름이 들어있는 안쪽 span의 색상까지 확실하게 기본 색(#334155)으로 바꿔줘!
+
+                              this.querySelector('span:not(.status-text)').style.color = '#334155';
                               statusText.innerText = "다시 집중함";
-                              statusText.style.color = '#64748b';
-                              alert(`${studentName} 학생의 화면 이탈 주의 경고를 확인하고 해제했습니다.`);
+                              statusText.style.color = '#10b981';
+                              alert(`${studentName} 학생의 화면 이탈 경고를 확인하고 해제했습니다.`);
                         }
                         // 4. 초록 불이라면? -> 테스트를 위해 빨간 불 켜기!
                         else {
