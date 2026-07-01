@@ -4,319 +4,233 @@
 <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>실시간 학습 모니터링 - 관리자</title>
+      <title>교사용 실시간 과제 모니터링 대시보드</title>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
       <style>
             body {
-                  background-color: #f1f5f9;
                   font-family: 'Malgun Gothic', sans-serif;
+                  background-color: #0f172a;
+                  color: #f8fafc;
                   margin: 0;
-                  padding: 0;
-                  display: flex;
-                  flex-direction: column;
-                  height: 100vh;
-                  overflow: hidden;
+                  padding: 20px;
             }
 
-            /* 상단 바 */
-            .header {
-                  background-color: #0f172a;
-                  color: white;
-                  padding: 12px 20px;
-                  font-size: 18px;
-                  font-weight: bold;
+            .dashboard-header {
                   display: flex;
                   justify-content: space-between;
                   align-items: center;
+                  border-bottom: 2px solid #1e293b;
+                  padding-bottom: 20px;
+                  margin-bottom: 30px;
             }
 
-            .home-link {
-                  color: #94a3b8;
-                  text-decoration: none;
-                  font-size: 14px;
-            }
-
-            /* 3분할 메인 레이아웃 */
-            .main-layout {
-                  flex: 1;
-                  display: flex;
-                  overflow: hidden;
-            }
-
-            /* 1. 좌측: 학생 현황 리스트 (30%) */
-            .student-list-pane {
-                  width: 25%;
-                  background: white;
-                  border-right: 1px solid #e2e8f0;
-                  display: flex;
-                  flex-direction: column;
-            }
-
-            .pane-header {
-                  padding: 15px;
-                  background: #f8fafc;
-                  border-bottom: 1px solid #e2e8f0;
+            .title {
+                  font-size: 28px;
                   font-weight: bold;
-                  font-size: 14px;
+                  color: #f59e0b;
             }
 
-            .student-scroll {
-                  flex: 1;
-                  overflow-y: auto;
+            .status-container {
+                  display: grid;
+                  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+                  gap: 20px;
             }
 
-            .student-item {
-                  padding: 12px 15px;
-                  border-bottom: 1px solid #f1f5f9;
+            .student-card {
+                  background-color: #1e293b;
+                  border-radius: 12px;
+                  padding: 20px;
+                  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                  border-left: 6px solid #10b981;
+                  transition: all 0.3s ease;
+            }
+
+            .student-card.warn {
+                  border-left: 6px solid #ef4444;
+                  background-color: #2d1a22;
+            }
+
+            .student-info {
                   display: flex;
+                  justify-content: space-between;
                   align-items: center;
-                  gap: 10px;
-                  cursor: pointer;
+                  margin-bottom: 15px;
             }
 
-            .student-item:hover {
-                  background: #f1f5f9;
-            }
-
-            .student-item.active {
-                  background: #eff6ff;
-                  border-left: 4px solid #2563eb;
-            }
-
-            /* 이탈 알림 빨간불 스타일 */
-            .status-dot {
-                  width: 10px;
-                  height: 10px;
-                  border-radius: 50%;
-                  background: #10b981;
-                  /* 정상: 초록 */
-            }
-
-            .status-dot.warning {
-                  background: #ef4444;
-                  /* 이탈: 빨강 */
-                  box-shadow: 0 0 8px #ef4444;
-            }
-
-            .status-text {
-                  font-size: 13px;
-                  color: #64748b;
-                  margin-left: auto;
-            }
-
-            /* 2. 중앙: 학생 답안 뷰어 (45%) */
-            .answer-viewer-pane {
-                  width: 45%;
-                  background: #fff;
-                  padding: 25px;
-                  overflow-y: auto;
-                  border-right: 1px solid #e2e8f0;
-            }
-
-            .student-info-header {
-                  margin-bottom: 20px;
-                  padding-bottom: 10px;
-                  border-bottom: 1px solid #eee;
-            }
-
-            .answer-card {
-                  background: #f8fafc;
-                  padding: 20px;
-                  border-radius: 10px;
-                  line-height: 1.6;
-                  color: #334155;
-                  margin-bottom: 20px;
-                  border: 1px solid #e2e8f0;
-            }
-
-            /* 3. 우측: AI 피드백 검토 (30%) */
-            .feedback-pane {
-                  width: 30%;
-                  background: #f8fafc;
-                  display: flex;
-                  flex-direction: column;
-            }
-
-            .feedback-content {
-                  flex: 1;
-                  padding: 20px;
-                  overflow-y: auto;
-            }
-
-            .ai-draft-box {
-                  background: white;
-                  border: 1px solid #bfdbfe;
-                  border-radius: 10px;
-                  padding: 15px;
-            }
-
-            .score-select {
-                  margin: 15px 0;
-                  display: flex;
-                  gap: 10px;
-            }
-
-            .score-btn {
-                  flex: 1;
-                  padding: 8px;
-                  border: 1px solid #cbd5e1;
-                  background: white;
-                  border-radius: 6px;
-                  font-size: 12px;
-                  cursor: pointer;
-            }
-
-            .score-btn.on {
-                  background: #2563eb;
-                  color: white;
-                  border-color: #2563eb;
-            }
-
-            /* 하단 일괄 전송 바 */
-            .batch-action-bar {
-                  padding: 20px;
-                  background: white;
-                  border-top: 1px solid #e2e8f0;
-                  text-align: center;
-            }
-
-            .btn-batch-send {
-                  width: 100%;
-                  background: #2563eb;
-                  color: white;
-                  border: none;
-                  padding: 15px;
-                  border-radius: 8px;
-                  font-size: 16px;
+            .student-name {
+                  font-size: 18px;
                   font-weight: bold;
-                  cursor: pointer;
             }
 
-            .btn-batch-send:hover {
-                  background: #1d4ed8;
+            .alert-lamp {
+                  width: 15px;
+                  height: 15px;
+                  border-radius: 50%;
+                  background-color: #10b981;
+                  box-shadow: 0 0 10px #10b981;
+            }
+
+            .alert-active {
+                  background-color: #ef4444 !important;
+                  animation: blink 1s infinite;
+                  box-shadow: 0 0 15px #ef4444;
+            }
+
+            @keyframes blink {
+                  50% {
+                        opacity: 0.3;
+                  }
+            }
+
+            .quiz-status {
+                  font-size: 14px;
+                  color: #94a3b8;
+                  margin: 5px 0;
+            }
+
+            .quiz-status span {
+                  color: #f8fafc;
+                  font-weight: bold;
+            }
+
+            /* 📝 제출된 답안을 보여주는 스타일 박스 추가 */
+            .answer-box {
+                  background-color: #0f172a;
+                  border: 1px solid #334155;
+                  border-radius: 6px;
+                  padding: 10px;
+                  margin-top: 12px;
+                  font-size: 13px;
+                  color: #cbd5e1;
+                  white-space: pre-wrap;
+                  /* 줄바꿈 유지 */
+                  max-height: 80px;
+                  overflow-y: auto;
+            }
+
+            #loading-overlay {
+                  position: fixed;
+                  top: 0;
+                  left: 0;
+                  width: 100%;
+                  height: 100%;
+                  background-color: #0f172a;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  font-size: 20px;
+                  z-index: 9999;
+            }
+
+            #no-students {
+                  grid-column: 1 / -1;
+                  text-align: center;
+                  padding: 40px;
+                  color: #64748b;
+                  font-size: 16px;
             }
       </style>
 </head>
 
 <body>
 
-      <div class="header">
-            <span><i class="fa-solid fa-tower-broadcast"></i> 실시간 학급 모니터링 대시보드</span>
-            <a href="subject_home.html" class="home-link">시스템 종료</a>
+      <div id="loading-overlay">
+            <div><i class="fa-solid fa-shield-halved"></i> 보안 권한을 확인하고 있습니다...</div>
       </div>
 
-      <div class="main-layout">
-
-            <div class="student-list-pane">
-                  <div class="pane-header">학생 현황 (1학년 3반)</div>
-                  <div class="student-scroll">
-                        <div class="student-item active">
-                              <div class="status-dot"></div>
-                              <span>10301 김철수</span>
-                              <span class="status-text">제출 완료</span>
-                        </div>
-                        <div class="student-item">
-                              <div class="status-dot warning"></div>
-                              <span style="color: #ef4444; font-weight: bold;">10302 이영희</span>
-                              <span class="status-text" style="color: #ef4444;">이탈 주의!</span>
-                        </div>
-                        <div class="student-item">
-                              <div class="status-dot"></div>
-                              <span>10303 박민수</span>
-                              <span class="status-text">2단계 작성 중</span>
-                        </div>
-                        <div class="student-item">
-                              <div class="status-dot"></div>
-                              <span>10304 최지우</span>
-                              <span class="status-text">제출 완료</span>
-                        </div>
-                  </div>
+      <div class="dashboard-header">
+            <div class="title">
+                  <i class="fa-solid fa-chart-line"></i> 교사용 실시간 과제 모니터링 대시보드
             </div>
-
-            <div class="answer-viewer-pane">
-                  <div class="student-info-header">
-                        <h2 style="margin:0;">10301 김철수 학생의 답안</h2>
-                        <span style="color:#64748b; font-size:14px;">제출 시간: 2026-07-01 12:10</span>
-                  </div>
-
-                  <div style="font-weight: bold; margin-bottom: 10px;">[최종 서술 답안]</div>
-                  <div class="answer-card">
-                        세계화로 인해 국가 간의 교류가 활발해지면서 전 세계의 다양한 물건들을 예전보다 훨씬 저렴하고 쉽게 살 수 있게 되었습니다. 그 결과 우리 기업들도 해외 시장으로 진출하기
-                        편리해졌으며... (중략)
-                  </div>
-
-                  <div style="font-weight: bold; margin-bottom: 10px;">[유도 질문 답변 이력]</div>
-                  <div style="font-size:14px; color:#64748b;">
-                        1단계: 다양한 물건을 살 수 있고 해외 진출이 쉬워짐.<br>
-                        2단계: 경제적 이익이 생기고 시장이 하나로 묶임.
-                  </div>
+            <div>
+                  <a href="subject_home.html" style="color: #cbd5e1; text-decoration: none; font-weight: bold;">
+                        <i class="fa-solid fa-house"></i> 홈으로 이동
+                  </a>
             </div>
-
-            <div class="feedback-pane">
-                  <div class="feedback-content">
-                        <div style="font-weight: bold; margin-bottom: 15px;"><i class="fa-solid fa-robot"></i> AI 채점 제안
-                        </div>
-
-                        <div class="ai-draft-box">
-                              <div style="font-size: 13px; color: #1e40af; font-weight: bold; margin-bottom: 10px;">AI
-                                    점수 판정:</div>
-                              <div class="score-select">
-                                    <button class="score-btn on">상 (100)</button>
-                                    <button class="score-btn">중 (70)</button>
-                                    <button class="score-btn">하 (40)</button>
-                              </div>
-
-                              <div style="font-size: 13px; color: #1e40af; font-weight: bold; margin-bottom: 8px;">AI
-                                    피드백 초안 (수정 가능):</div>
-                              <textarea
-                                    style="width:100%; height:150px; border:1px solid #bfdbfe; padding:10px; border-radius:8px; font-size:14px;">세계화의 긍정적인 경제 효과를 인과관계에 맞춰서 논리적으로 아주 잘 썼어요! 핵심 개념들이 모두 잘 포함되었습니다.</textarea>
-                        </div>
-                  </div>
-
-                  <div class="batch-action-bar">
-                        <button class="btn-batch-send" onclick="alert('검토 완료된 30명의 피드백을 학생들에게 일괄 전송했습니다!')">
-                              <i class="fa-solid fa-paper-plane"></i> 검토 결과 일괄 전송
-                        </button>
-                        <p style="font-size: 12px; color: #64748b; margin-top: 10px;">* 체크된 학생들에게만 전송됩니다.</p>
-                  </div>
-            </div>
-
       </div>
-      <script>
-            // 화면에 있는 모든 학생 줄(item)을 가져오기
-            const studentItems = document.querySelectorAll('.student-item');
 
-            studentItems.forEach(item => {
-                  // 학생을 마우스로 누르면 작동하는 이벤트!
-                  item.addEventListener('click', function () {
-                        // 1. 클릭한 학생 줄에 파란색 하이라이트 주기
-                        studentItems.forEach(s => s.classList.remove('active'));
-                        this.classList.add('active');
+      <div class="status-container" id="status-container">
+            <div id="no-students"><i class="fa-solid fa-spinner fa-spin"></i> 실시간 학생 데이터를 불러오는 중입니다...</div>
+      </div>
 
-                        // 2. 동그라미 불빛이랑 글자 가져오기
-                        const dot = this.querySelector('.status-dot');
-                        const statusText = this.querySelector('.status-text');
-                        const studentName = this.querySelector('span:not(.status-text)').innerText;
+      <script type="module">
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+            import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+            import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
 
-                        // 3. 만약 빨간 불(warning)이 켜져 있다면? -> 초록불로 끄기!
-                        if (dot.classList.contains('warning')) {
-                              dot.classList.remove('warning');
-                              // [수정] 학생 이름이 들어있는 안쪽 span의 색상까지 확실하게 기본 색(#334155)으로 바꿔줘!
+            const firebaseConfig = {
+                  apiKey: "AIzaSyDArJnFmo2Ma9EFbGeHCL39IQap6dOzcOM",
+                  authDomain: "homework-monitor-57f4b.firebaseapp.com",
+                  projectId: "homework-monitor-57f4b",
+                  storageBucket: "homework-monitor-57f4b.firebasestorage.app",
+                  messagingSenderId: "692470692095",
+                  appId: "1:692470692095:web:da383ef62a3bd45a23b4ca",
+                  databaseURL: "https://homework-monitor-57f4b-default-rtdb.firebaseio.com/"
+            };
 
-                              this.querySelector('span:not(.status-text)').style.color = '#334155';
-                              statusText.innerText = "다시 집중함";
-                              statusText.style.color = '#10b981';
-                              alert(`${studentName} 학생의 화면 이탈 경고를 확인하고 해제했습니다.`);
-                        }
-                        // 4. 초록 불이라면? -> 테스트를 위해 빨간 불 켜기!
-                        else {
-                              dot.classList.add('warning');
-                              this.style.color = '#ef4444'; // 글자색 빨갛게
-                              statusText.innerText = "이탈 주의!";
-                              statusText.style.color = '#ef4444';
-                        }
-                  });
+            const app = initializeApp(firebaseConfig);
+            const auth = getAuth(app);
+            const database = getDatabase(app);
+
+            const TEACHER_EMAIL = "lyricalju1@gmail.com";
+            const overlay = document.getElementById('loading-overlay');
+            const container = document.getElementById('status-container');
+
+            onAuthStateChanged(auth, (user) => {
+                  if (!user) {
+                        alert("로그인이 필요한 페이지입니다. 홈 화면으로 이동합니다.");
+                        window.location.href = "subject_home.html";
+                  } else if (user.email !== TEACHER_EMAIL) {
+                        alert("교사 권한이 없습니다. 학생은 이 페이지에 접근할 수 없습니다.");
+                        window.location.href = "subject_home.html";
+                  } else {
+                        overlay.style.display = 'none';
+                        startRealtimeMonitoring();
+                  }
             });
+
+            function startRealtimeMonitoring() {
+                  const studentsRef = ref(database, 'students');
+
+                  onValue(studentsRef, (snapshot) => {
+                        container.innerHTML = '';
+
+                        const data = snapshot.val();
+                        if (!data) {
+                              container.innerHTML = '<div id="no-students">아직 접속하거나 과제를 제출한 학생이 없습니다.</div>';
+                              return;
+                        }
+
+                        Object.keys(data).forEach((studentId) => {
+                              const student = data[studentId];
+                              const isWarning = student.isCheating === true;
+
+                              const card = document.createElement('div');
+                              card.className = `student-card ${isWarning ? 'warn' : ''}`;
+
+                              // 📝 데이터에 제출된 답안(submittedAnswer)이 있으면 보여주고, 없으면 '작성 중' 표시
+                              const displayAnswer = student.submittedAnswer ? student.submittedAnswer : "현재 답안을 작성하는 중입니다...";
+
+                              card.innerHTML = `
+                        <div class="student-info">
+                            <span class="student-name"><i class="fa-solid fa-user"></i> ${student.name || '익명 학생'}</span>
+                            <div class="alert-lamp ${isWarning ? 'alert-active' : ''}"></div>
+                        </div>
+                        <div class="quiz-status"><i class="fa-solid fa-book-open"></i> 최근 제출 교과: <span>${student.currentSubject || '없음'}</span></div>
+                        <div class="quiz-status"><i class="fa-solid fa-star"></i> AI 채점 점수: <span>${student.lastScore !== undefined ? student.lastScore + '점' : '진행 중'}</span></div>
+                        
+                        <div class="quiz-status" style="margin-top:10px; font-weight:bold; color:#cbd5e1;"><i class="fa-solid fa-file-lines"></i> 제출된 서술형 답안:</div>
+                        <div class="answer-box">${displayAnswer}</div>
+
+                        <div class="quiz-status" style="margin-top:10px; font-size:12px; color:${isWarning ? '#ef4444' : '#64748b'}">
+                            <i class="fa-solid fa-circle-exclamation"></i> 상태: ${isWarning ? '⚠️ 브라우저 이탈 감지됨!' : '정상 학습 중'}
+                        </div>
+                    `;
+
+                              container.appendChild(card);
+                        });
+                  });
+            }
       </script>
 </body>
 
