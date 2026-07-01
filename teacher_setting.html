@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>교사용 문항 및 루브릭 설정 - 학습 센터</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+      <style>
+            body {
+                  background-color: #f8fafc;
+                  font-family: 'Malgun Gothic', sans-serif;
+                  margin: 0;
+                  padding: 0;
+                  display: flex;
+                  flex-direction: column;
+                  min-height: 100vh;
+            }
+
+            /* 교사용 화면은 신뢰감을 주는 네이비/블루 테마 */
+            .header {
+                  background-color: #0f172a;
+                  color: white;
+                  padding: 15px 20px;
+                  font-size: 20px;
+                  font-weight: bold;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+            }
+
+            .home-link {
+                  color: #94a3b8;
+                  text-decoration: none;
+                  font-size: 16px;
+            }
+
+            .home-link:hover {
+                  color: white;
+            }
+
+            /* 상단 컨트롤러 바 */
+            .control-bar {
+                  background-color: white;
+                  border-bottom: 1px solid #e2e8f0;
+                  padding: 15px 20px;
+                  display: flex;
+                  gap: 20px;
+                  align-items: center;
+            }
+
+            .control-item {
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-size: 14px;
+                  font-weight: bold;
+                  color: #334155;
+            }
+
+            select,
+            input[type="text"],
+            textarea {
+                  border: 1px solid #cbd5e1;
+                  border-radius: 6px;
+                  padding: 8px;
+                  font-size: 14px;
+            }
+
+            /* 메인 2분할 레이아웃 */
+            .main-layout {
+                  flex: 1;
+                  display: flex;
+                  padding: 20px;
+                  gap: 20px;
+            }
+
+            .pane {
+                  flex: 1;
+                  background: white;
+                  border-radius: 12px;
+                  padding: 25px;
+                  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+                  border: 1px solid #e2e8f0;
+            }
+
+            .pane-title {
+                  font-size: 18px;
+                  font-weight: bold;
+                  color: #1e293b;
+                  margin-bottom: 20px;
+                  border-bottom: 2px solid #cbd5e1;
+                  padding-bottom: 8px;
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+            }
+
+            /* 입력 폼 스타일 */
+            .form-group {
+                  margin-bottom: 15px;
+            }
+
+            .form-group label {
+                  display: block;
+                  font-size: 14px;
+                  font-weight: bold;
+                  color: #475569;
+                  margin-bottom: 6px;
+            }
+
+            .form-group input,
+            .form-group textarea {
+                  width: 100%;
+                  box-sizing: border-box;
+            }
+
+            .form-group textarea {
+                  height: 8px;
+                  min-height: 70px;
+                  resize: none;
+            }
+
+            /* 루브릭 테이블 스타일 */
+            .rubric-table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  margin-top: 10px;
+            }
+
+            .rubric-table th,
+            .rubric-table td {
+                  border: 1px solid #cbd5e1;
+                  padding: 12px;
+                  font-size: 14px;
+                  text-align: left;
+            }
+
+            .rubric-table th {
+                  background-color: #f1f5f9;
+                  color: #1e293b;
+            }
+
+            .rubric-table input {
+                  width: 50px;
+                  text-align: center;
+            }
+
+            .rubric-table textarea {
+                  width: 100%;
+                  height: 60px;
+                  box-sizing: border-box;
+            }
+
+            /* 하단 저장 버튼 */
+            .save-bar {
+                  background: white;
+                  border-top: 1px solid #e2e8f0;
+                  padding: 15px 20px;
+                  text-align: right;
+            }
+
+            .btn-save {
+                  background-color: #2563eb;
+                  color: white;
+                  border: none;
+                  padding: 12px 30px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  font-weight: bold;
+                  cursor: pointer;
+            }
+
+            .btn-save:hover {
+                  background-color: #1d4ed8;
+            }
+      </style>
+</head>
+
+<body>
+
+      <div class="header">
+            <span><i class="fa-solid fa-chalkboard-user"></i> 교사용 관리자 시스템</span>
+            <a href="subject_home.html" class="home-link"><i class="fa-solid fa-house"></i> 메인 홈으로</a>
+      </div>
+
+      <div class="control-bar">
+            <div class="control-item">
+                  <label>선택 교과:</label>
+                  <select>
+                        <option>통합사회</option>
+                        <option>사회와 문화</option>
+                  </select>
+            </div>
+            <div class="control-item">
+                  <label>문항 수:</label>
+                  <button style="padding: 2px 8px;">-</button>
+                  <span style="margin: 0 5px;">1</span>
+                  <button style="padding: 2px 8px;">+</button>
+            </div>
+            <div class="control-item" style="margin-left: auto;">
+                  <label>채점 모드:</label>
+                  <select>
+                        <option>AI 자동 채점 및 피드백 (기본)</option>
+                        <option>교사 수동 직접 입력</option>
+                  </select>
+            </div>
+      </div>
+
+      <div class="main-layout">
+
+            <div class="pane">
+                  <div class="pane-title"><i class="fa-solid fa-pen-to-square"></i> 서술형 문항 및 유도 질문 입력</div>
+
+                  <div class="form-group">
+                        <label>대주제 / 단원명</label>
+                        <input type="text" value="세계화의 영향" style="width: 100%;">
+                  </div>
+
+                  <div class="form-group">
+                        <label>최종 서술형 본문항 문제</label>
+                        <textarea>세계화가 우리 사회에 미친 긍정적인 측면을 논리적으로 설명하시오.</textarea>
+                  </div>
+
+                  <div class="form-group"
+                        style="background: #fdf2f8; padding: 10px; border-radius: 8px; border-left: 4px solid #db2777;">
+                        <label style="color: #be185d;">[학생용] 1단계 유도 질문 (원인/개념)</label>
+                        <textarea>세계화로 인해 국가 간의 교류가 많아지면 경제적으로 어떤 좋은 점이 생길까요?</textarea>
+                  </div>
+
+                  <div class="form-group"
+                        style="background: #f0fdf4; padding: 10px; border-radius: 8px; border-left: 4px solid #16a34a;">
+                        <label style="color: #15803d;">[학생용] 2단계 유도 질문 (결과/영향)</label>
+                        <textarea>교류 확대로 생긴 경제적 혜택이 우리 기업과 소비자에게 어떤 변화를 주는지 서술하세요.</textarea>
+                  </div>
+            </div>
+
+            <div class="pane">
+                  <div class="pane-title"><i class="fa-solid fa-table-list"></i> AI 채점 기준 (루브릭 테이블) 설정</div>
+
+                  <div class="form-group">
+                        <label>교육과정 성취기준 코드</label>
+                        <select style="width: 100%;">
+                              <option>[10통사06-01] 세계화의 다양한 양상을 파악하고 우리 삶에 미친 영향을 분석한다.</option>
+                              <option>[10통사06-02] 평화의 가치를 이해하고 국제 사회의 갈등 해결 방안을 모색한다.</option>
+                        </select>
+                  </div>
+
+                  <table class="rubric-table">
+                        <thead>
+                              <tr>
+                                    <th width="20%">성취수준</th>
+                                    <th width="15%">배점</th>
+                                    <th width="65%">핵심 키워드 및 채점 가이드 (AI 프롬프트 반영)</th>
+                              </tr>
+                        </thead>
+                        <tbody>
+                              <tr>
+                                    <td style="font-weight: bold; color: #10b981;">상 (High)</td>
+                                    <td><input type="number" value="100"> 점</td>
+                                    <td><textarea>교류 확대, 경제적 이익, 다국적 기업의 역할 등 3가지 핵심 단어가 모두 포함되고 인과 관계가 명확한 경우</textarea>
+                                    </td>
+                              </tr>
+                              <tr>
+                                    <td style="font-weight: bold; color: #f59e0b;">중 (Medium)</td>
+                                    <td><input type="number" value="70"> 점</td>
+                                    <td><textarea>교류 확대와 경제적 이익은 기술하였으나, 다국적 기업 등 구체적인 사례나 개념어 기술이 1개 누락된 경우</textarea>
+                                    </td>
+                              </tr>
+                              <tr>
+                                    <td style="font-weight: bold; color: #ef4444;">하 (Low)</td>
+                                    <td><input type="number" value="40"> 점</td>
+                                    <td><textarea>세계화의 개념만 단순 나열하고 문항이 요구하는 경제적 영향이나 인과관계를 전혀 서술하지 못한 경우</textarea></td>
+                              </tr>
+                        </tbody>
+                  </table>
+            </div>
+
+      </div>
+
+      <div class="save-bar">
+            <button class="btn-save" onclick="alert('문항 및 AI 루브릭 설정이 안전하게 저장되었습니다!')"><i
+                        class="fa-solid fa-cloud-arrow-up"></i> 설정 저장 및 배포하기</button>
+      </div>
+
+</body>
+
+</html>

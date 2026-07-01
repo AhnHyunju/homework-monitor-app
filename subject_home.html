@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서술형 자동채점 학습 센터</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 화면 전체를 꾸며주는 스타일 (CSS) */
+        body {
+            background-color: #f1f5f9;
+            font-family: 'Malgun Gothic', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* 상단 타이틀 바 */
+        .header {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* 과목 카드가 들어갈 중앙 영역 */
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        /* 방패 모양 과목 카드 공통 스타일 */
+        .subject-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* 주황색 테마: 통합사회 */
+        .society {
+            border-top: 8px solid #ea580c;
+        }
+
+        .society .icon {
+            color: #ea580c;
+        }
+
+        /* 민트색 테마: 사회와 문화 */
+        .culture {
+            border-top: 8px solid #0d9488;
+        }
+
+        .culture .icon {
+            color: #0d9488;
+        }
+
+        /* 카드 안의 아이콘 크기 */
+        .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .subject-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        /* 버튼 스타일 */
+        .btn {
+            display: block;
+            background-color: #3b82f6;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* 하단 고정 메뉴 바 */
+        .footer {
+            background-color: #334155;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <i class="fa-solid fa-graduation-cap"></i> 서술형 자동채점 학습 센터
+    </div>
+
+    <div class="container">
+
+        <div class="subject-card society">
+            <div class="icon"><i class="fa-solid fa-earth-asia"></i></div>
+            <div class="subject-title">통합사회</div>
+            <p>교과 성취기준 중심의 서술형 평가 및 단계별 맞춤 훈련</p>
+            <a href="student_quiz.html" class="btn">서술형 도전하기</a>
+        </div>
+
+        <div class="subject-card culture">
+            <div class="icon"><i class="fa-solid fa-people-group"></i></div>
+            <div class="subject-title">사회와 문화</div>
+            <p>사회 현상 분석과 문화 상대주의 심화 서술형 연습</p>
+            <a href="student_quiz.html" class="btn">서술형 도전하기</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        대시보드 | 나의 기록 | 도움말
+    </div>
+
+</body>
+
+</html>
