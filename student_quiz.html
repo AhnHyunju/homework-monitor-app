@@ -2,240 +2,158 @@
 <html lang="ko">
 
 <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>학생용 서술형 평가 연습 센터</title>
-      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-      <style>
-            body {
-                  font-family: 'Malgun Gothic', sans-serif;
-                  background-color: #f8fafc;
-                  color: #1e293b;
-                  margin: 0;
-                  padding: 20px;
-            }
+    <meta charset="UTF-8">
+    <title>AI 서술형 평가 연습 창</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
 
-            .quiz-container {
-                  max-width: 700px;
-                  margin: 30px auto;
-                  background: white;
-                  padding: 30px;
-                  border-radius: 16px;
-                  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            }
+        .quiz-wrapper {
+            max-width: 1280px;
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
 
-            h2 {
-                  color: #1e3a8a;
-                  border-bottom: 2px solid #e2e8f0;
-                  padding-bottom: 15px;
-            }
+        .form-group {
+            margin-bottom: 15px;
+            display: inline-block;
+            margin-right: 10px;
+        }
 
-            .input-group {
-                  margin-bottom: 20px;
-            }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
 
-            label {
-                  display: block;
-                  font-weight: bold;
-                  margin-bottom: 8px;
-            }
+        .form-group input {
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            width: 80px;
+        }
 
-            input[type="text"],
-            textarea {
-                  width: 100%;
-                  padding: 12px;
-                  border: 1px solid #cbd5e1;
-                  border-radius: 8px;
-                  box-sizing: border-box;
-                  font-size: 16px;
-            }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
 
-            textarea {
-                  height: 150px;
-                  resize: none;
-            }
+        .btn-submit {
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
 
-            .btn-submit {
-                  background-color: #1e3a8a;
-                  color: white;
-                  border: none;
-                  padding: 14px 20px;
-                  font-size: 16px;
-                  font-weight: bold;
-                  border-radius: 8px;
-                  cursor: pointer;
-                  width: 100%;
-                  margin-top: 15px;
-                  transition: background 0.2s;
-            }
+        .btn-submit:hover {
+            background-color: #172554;
+        }
 
-            .btn-submit:hover {
-                  background-color: #1d4ed8;
-            }
-
-            .warning-box {
-                  background-color: #fef2f2;
-                  border-left: 4px solid #ef4444;
-                  padding: 12px;
-                  color: #991b1b;
-                  font-size: 14px;
-                  border-radius: 4px;
-                  margin-bottom: 20px;
-            }
-      </style>
+        .hidden {
+            display: none;
+        }
+    </style>
 </head>
 
 <body>
+    <div class="quiz-wrapper">
+        <h2 id="subject-title">📝 서술형 평가 수행 창</h2>
 
-      <div class="quiz-container">
-            <h2><i class="fa-solid fa-pen-to-square"></i> 서술형 평가 실습실 (통합사회)</h2>
+        <div style="background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+            <div class="form-group"><label>학년</label><input type="number" id="s-grade" placeholder="예: 1"></div>
+            <div class="form-group"><label>반</label><input type="number" id="s-class" placeholder="예: 3"></div>
+            <div class="form-group"><label>번호</label><input type="number" id="s-number" placeholder="예: 15"></div>
+            <div class="form-group"><label>이름</label><input type="text" id="s-name" placeholder="홍길동"
+                    style="width: 120px;"></div>
+        </div>
 
-            <div class="warning-box">
-                  <i class="fa-solid fa-triangle-exclamation"></i> <strong>주의:</strong> 본 시험은 실시간 모니터링 시스템이 작동 중입니다. 시험
-                  도중 검색을 위해 다른 창으로 이동하거나 화면을 이탈할 경우 <strong>선생님 화면에 즉시 경고등이 점등</strong>됩니다.
-            </div>
+        <h3>✏️ 나의 최종 서술형 답안을 작성해 주세요</h3>
+        <textarea id="student-answer" placeholder="성취기준과 루브릭에 맞춰 서술형 답안을 완성해 보세요..."></textarea>
+        <br>
+        <button class="btn-submit" onclick="submitFinalAnswer()">🚀 답안 제출하기</button>
+    </div>
 
-            <div class="input-group">
-                  <label for="student-name"><i class="fa-solid fa-user"></i> 학생 이름 입력</label>
-                  <input type="text" id="student-name" placeholder="예: 홍길동 (입력 후 문제를 풀기 시작하세요)">
-            </div>
+    <script>
+        // ⚙️ 파이어베이스 연동 키 세팅
+        const firebaseConfig = {
+            apiKey: "AIzaSyDArJnFmo2Ma9EFbGeHCL39IQap6dOzcOM", // 👈 ⚠️ 여기에 선생님의 진짜 열쇠를 복사해 넣어주세요!
+            authDomain: "homework-monitor.firebaseapp.com",
+            databaseURL: "https://homework-monitor-default-rtdb.firebaseio.com",
+            projectId: "homework-monitor",
+            storageBucket: "homework-monitor.appspot.com"
+        };
 
-            <div class="input-group"
-                  style="background-color: #f1f5f9; padding: 15px; border-radius: 8px; margin-top: 25px;">
-                  <p style="font-weight: bold; margin: 0;" id="quiz-question">[문항 1] 정보 사회의 확산에 따라 나타날 수 있는 긍정적 측면과 부정적
-                        측면에 대해 각각 한 가지씩 서술하시오.</p>
-            </div>
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const database = firebase.database();
 
-            <div class="input-group">
-                  <label for="student-answer" style="margin-top: 15px;">답안 작성란</label>
-                  <textarea id="student-answer" placeholder="여기에 서술형 답안을 작성하세요..."></textarea>
-            </div>
+        // 현재 주소창에서 선택된 과목 매칭 파악
+        const urlParams = new URLSearchParams(window.location.search);
+        const currentSubject = urlParams.get('subject') || '통합사회';
+        document.getElementById('subject-title').innerText = `📝 [${currentSubject}] 서술형 평가 수행 창`;
 
-            <button class="btn-submit" id="btn-submit-answer"><i class="fa-solid fa-paper-plane"></i> 답안 제출하기</button>
-      </div>
+        // 파이어베이스에 안전하게 데이터 밀어넣는 최종 전송 엔진
+        function submitFinalAnswer() {
+            const grade = document.getElementById('s-grade').value;
+            const sClass = document.getElementById('s-class').value;
+            const num = document.getElementById('s-number').value;
+            const name = document.getElementById('s-name').value;
+            const answer = document.getElementById('student-answer').value;
 
-      <script type="module">
-            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-            import { getDatabase, ref, update } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
-
-            // 🚨 1. 복사해둔 구글 제미나이 무료 API 키를 여기에 정확히 입력하세요!
-            const GEMINI_API_KEY = "AQ.Ab8RN6I0POd4WsJh9kSQ19cEd6nOhkJdqH5FYgmN9D58cmWUAg";
-
-            const firebaseConfig = {
-                  apiKey: "AIzaSyDArJnFmo2Ma9EFbGeHCL39IQap6dOzcOM",
-                  authDomain: "homework-monitor-57f4b.firebaseapp.com",
-                  projectId: "homework-monitor-57f4b",
-                  storageBucket: "homework-monitor-57f4b.firebasestorage.app",
-                  messagingSenderId: "692470692095",
-                  appId: "1:692470692095:web:da383ef62a3bd45a23b4ca",
-                  databaseURL: "https://homework-monitor-57f4b-default-rtdb.firebaseio.com/"
-            };
-
-            const app = initializeApp(firebaseConfig);
-            const database = getDatabase(app);
-
-            let studentId = sessionStorage.getItem('current_student_id');
-            if (!studentId) {
-                  studentId = "student_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5);
-                  sessionStorage.setItem('current_student_id', studentId);
+            if (!grade || !sClass || !num || !name) {
+                alert("학년, 반, 번호, 이름을 모두 입력해 주세요!");
+                return;
+            }
+            if (!answer.trim()) {
+                alert("답안 내용을 작성해 주세요!");
+                return;
             }
 
-            const nameInput = document.getElementById('student-name');
-            const answerInput = document.getElementById('student-answer');
-            const submitBtn = document.getElementById('btn-submit-answer');
-            const questionText = document.getElementById('quiz-question').innerText;
+            // 고유 중복 방지 키 생성 (학년_반_번호_타임스탬프)
+            const studentKey = `${grade}_${sClass}_${num}_${Date.now()}`;
 
-            function updateStudentStatus(isCheatingStatus, additionalData = {}) {
-                  const name = nameInput.value.trim() || "이름 미입력 학생";
-                  const studentRef = ref(database, 'students/' + studentId);
-
-                  update(studentRef, {
-                        name: name,
-                        currentSubject: "통합사회",
-                        isCheating: isCheatingStatus,
-                        ...additionalData
-                  });
-            }
-
-            // 👁️ 실시간 센서 (화면 이탈 및 포커스 감지)
-            document.addEventListener('visibilitychange', () => { updateStudentStatus(document.hidden); });
-            window.addEventListener('blur', () => { updateStudentStatus(true); });
-            window.addEventListener('focus', () => { updateStudentStatus(false); });
-            nameInput.addEventListener('input', () => { updateStudentStatus(false); });
-
-            // 📡 [핵심 인공지능 기능] 구글 제미나이 AI 서버로 답안을 전송해 채점을 요청하는 함수
-            async function askGeminiAICheck(question, studentAnswer) {
-                  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
-
-                  // AI에게 내리는 프롬프트 지시사항 규칙 설계
-                  const prompt = `
-            너는 학교 사회과 선생님이자 서술형 채점 인공지능이야.
-            아래 [문항]에 대해 학생이 적은 [답안]을 읽고 엄격하고 객관적으로 채점해줘.
-            
-            [문항]: ${question}
-            [답안]: ${studentAnswer}
-            
-            출력 형식은 엄격히 지켜야 해. 다른 말은 절대 하지 말고 오직 아래의 JSON 형식으로만 딱 한 줄로 응답해줘. JSON 코드 블록(법 따옴표)도 쓰지 마.
-            {"score": 점수숫자, "feedback": "한 줄 피드백 내용"}
-            
-            * 규칙:
-            1. 100점 만점 기준이야. 긍정적 측면과 부정적 측면이 모두 잘 들어갔으면 90~100점. 하나가 누락되었거나 내용이 빈약하면 감점해줘. 전혀 상관없는 소리나 비속어면 0점 처리해줘.
-            2. feedback은 친절한 선생님 말투(~습니다 체)로 학생의 장단점을 30자 이내로 핵심만 요약한 한 줄 평을 써줘.
-            `;
-
-                  try {
-                        const response = await fetch(url, {
-                              method: 'POST',
-                              headers: { 'Content-Type': 'application/json' },
-                              body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                        });
-
-                        const resData = await response.json();
-                        const aiResultText = resData.candidates[0].content.parts[0].text.trim();
-
-                        // AI의 JSON 답변 파싱
-                        return JSON.parse(aiResultText);
-                  } catch (error) {
-                        console.error("Gemini AI 채점 오류 발생:", error);
-                        // 에러 발생 시 백업 가상 데이터
-                        return { score: 75, feedback: "서술형 문항의 핵심 요소를 검토하고 있습니다." };
-                  }
-            }
-
-            // 🚀 답안 제출 버튼 클릭 시 진짜 AI 채점 발동
-            submitBtn.addEventListener('click', async () => {
-                  const name = nameInput.value.trim();
-                  const answer = answerInput.value.trim();
-
-                  if (!name) { alert("이름을 먼저 입력해 주세요!"); nameInput.focus(); return; }
-                  if (!answer) { alert("답안을 작성해 주세요!"); answerInput.focus(); return; }
-
-                  // 버튼 비활성화 및 로딩 표시
-                  submitBtn.disabled = true;
-                  submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> 인공지능 AI가 답안을 정밀 채점하는 중...`;
-
-                  // 🤖 구글 Gemini AI 채점 기지국 호출!
-                  const aiReport = await askGeminiAICheck(questionText, answer);
-
-                  // 최종 인공지능 결과 데이터를 파이어베이스 실시간 동기화
-                  updateStudentStatus(false, {
-                        lastScore: aiReport.score,
-                        submittedAnswer: `${answer}\n\n🤖 AI 피드백: ${aiReport.feedback}`
-                  });
-
-                  alert(`🎉 진짜 AI 채점 완료!\n\n[AI 점수]: ${aiReport.score}점\n[AI 한줄평]: ${aiReport.feedback}\n\n선생님 화면으로 전송되었습니다.`);
-
-                  // 초기화
-                  submitBtn.disabled = false;
-                  submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> 답안 제출하기`;
-                  sessionStorage.removeItem('current_student_id');
-                  studentId = "student_" + Date.now() + "_" + Math.random().toString(36).substr(2, 5);
-                  sessionStorage.setItem('current_student_id', studentId);
-
-                  nameInput.value = '';
-                  answerInput.value = '';
+            database.ref('evaluations/' + studentKey).set({
+                grade: grade,
+                class: sClass,
+                number: num,
+                name: name,
+                subject: currentSubject,
+                answer: answer,
+                status: "채점대기",
+                score: "계산중...",
+                feedback: "인공지능 분석 중입니다."
+            }).then(() => {
+                alert("서술형 답안 제출 완료! 선생님 실시간 모니터 화면으로 전송되었습니다.");
+            }).catch(err => {
+                alert("제출 실패: " + err.message);
             });
-      </script>
+        }
+    </script>
 </body>
 
 </html>

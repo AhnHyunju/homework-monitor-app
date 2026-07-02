@@ -3,276 +3,75 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>서술형 자동채점 학습 센터</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>과목 선택</title>
     <style>
         body {
+            font-family: 'Arial', sans-serif;
             background-color: #f1f5f9;
-            font-family: 'Malgun Gothic', sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-        }
-
-        /* 상단 타이틀 바 */
-        .header {
-            background-color: #1e3a8a;
-            color: white;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 40px;
-            font-size: 24px;
-            font-weight: bold;
-        }
-
-        .header-title {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        /* 우측 상단 유저 컨트롤 구역 */
-        .user-controls {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        /* 구글 로그인/로그아웃 버튼 */
-        .auth-btn {
-            background-color: #ffffff;
-            color: #334155;
-            border: 1px solid #cbd5e1;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        .auth-btn:hover {
-            background-color: #f8fafc;
-        }
-
-        /* 교사용 대시보드 버튼 (기본은 숨김, 선생님 로그인시 나타남) */
-        .teacher-btn {
-            background-color: #f59e0b;
-            color: white;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 10px 18px;
-            border-radius: 8px;
-            display: none;
-            /* 중요: 로그인 전엔 숨김 */
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .teacher-btn:hover {
-            background-color: #d97706;
-        }
-
-        /* 중앙 영역 */
-        .container {
-            flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 40px;
-            padding: 40px;
+            height: 100vh;
+            margin: 0;
         }
 
-        .subject-card {
+        .container {
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             padding: 40px;
-            width: 300px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             text-align: center;
-            transition: transform 0.3s;
+            max-width: 500px;
+            width: 100%;
         }
 
-        .subject-card:hover {
-            transform: translateY(-10px);
+        h2 {
+            color: #1e293b;
+            margin-bottom: 25px;
         }
 
-        .society {
-            border-top: 8px solid #ea580c;
-        }
-
-        .society .icon {
-            color: #ea580c;
-        }
-
-        .culture {
-            border-top: 8px solid #0d9488;
-        }
-
-        .culture .icon {
-            color: #0d9488;
-        }
-
-        .icon {
-            font-size: 60px;
-            margin-bottom: 20px;
-        }
-
-        .subject-title {
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            color: #334155;
-        }
-
-        .btn {
+        .subject-btn {
             display: block;
-            background-color: #3b82f6;
-            color: white;
-            text-decoration: none;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 10px;
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            font-size: 20px;
             font-weight: bold;
+            color: #1e3a8a;
+            background: #eff6ff;
+            border: 2px solid #bfdbfe;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
         }
 
-        .btn:hover {
-            background-color: #2563eb;
-        }
-
-        .footer {
-            background-color: #334155;
+        .subject-btn:hover {
+            background: #1e3a8a;
             color: white;
-            text-align: center;
-            padding: 15px;
-            font-size: 14px;
-        }
-
-        /* 사용자 프로필 텍스트 */
-        #user-info {
-            font-size: 14px;
-            font-weight: normal;
-            color: #94a3b8;
+            border-color: #1e3a8a;
         }
     </style>
 </head>
 
 <body>
-
-    <div class="header">
-        <div class="header-title">
-            <i class="fa-solid fa-graduation-cap"></i> 서술형 자동채점 학습 센터
-        </div>
-        <div class="user-controls">
-            <span id="user-info">로그인이 필요합니다.</span>
-            <button id="login-btn" class="auth-btn">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G"
-                    style="width:16px;">
-                구글 로그인
-            </button>
-            <button id="logout-btn" class="auth-btn" style="display:none;">로그아웃</button>
-            <a href="teacher_monitor.html" id="teacher-dashboard" class="teacher-btn">
-                <i class="fa-solid fa-chart-line"></i> 교사용 대시보드
-            </a>
-        </div>
-    </div>
-
     <div class="container">
-        <div class="subject-card society">
-            <div class="icon"><i class="fa-solid fa-earth-asia"></i></div>
-            <div class="subject-title">통합사회</div>
-            <p>교과 성취기준 중심의 서술형 평가 및 단계별 맞춤 훈련</p>
-            <a href="student_quiz.html" class="btn">서술형 도전하기</a>
-        </div>
-
-        <div class="subject-card culture">
-            <div class="icon"><i class="fa-solid fa-people-group"></i></div>
-            <div class="subject-title">사회와 문화</div>
-            <p>사회 현상 분석과 문화 상대주의 심화 서술형 연습</p>
-            <a href="student_quiz.html" class="btn">서술형 도전하기</a>
-        </div>
+        <h2>📚 학습하실 과목을 선택해 주세요</h2>
+        <button class="subject-btn" onclick="selectSubject('통합사회')">🌍 통합사회</button>
+        <button class="subject-btn" onclick="selectSubject('사회와 문화')">👥 사회와 문화</button>
     </div>
 
-    <div class="footer">
-        대시보드 | 나의 기록 | 도움말
-    </div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role') || 'student';
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-        import { getAuth, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-
-        // 현주님이 보내주신 Firebase Config 정보 주입!
-        const firebaseConfig = {
-            apiKey: "AIzaSyDArJnFmo2Ma9EFbGeHCL39IQap6dOzcOM",
-            authDomain: "homework-monitor-57f4b.firebaseapp.com",
-            projectId: "homework-monitor-57f4b",
-            storageBucket: "homework-monitor-57f4b.firebasestorage.app",
-            messagingSenderId: "692470692095",
-            appId: "1:692470692095:web:da383ef62a3bd45a23b4ca"
-        };
-
-        // Firebase 초기화
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const provider = new GoogleAuthProvider();
-
-        // 선생님 이메일 지정 (본인 이메일로 자동 차단 및 허용 기준이 됩니다!)
-        const TEACHER_EMAIL = "lyricalju1@gmail.com";
-
-        const loginBtn = document.getElementById('login-btn');
-        const logoutBtn = document.getElementById('logout-btn');
-        const teacherBtn = document.getElementById('teacher-dashboard');
-        const userInfo = document.getElementById('user-info');
-
-        // 1. 로그인 기능
-        loginBtn.addEventListener('click', () => {
-            signInWithPopup(auth, provider)
-                .then((result) => {
-                    console.log("로그인 성공:", result.user);
-                }).catch((error) => {
-                    console.error("로그인 실패:", error);
-                    alert("로그인 중 오류가 발생했습니다.");
-                });
-        });
-
-        // 2. 로그아웃 기능
-        logoutBtn.addEventListener('click', () => {
-            signOut(auth).then(() => {
-                alert("로그아웃 되었습니다.");
-            });
-        });
-
-        // 3. 로그인 상태 감지 및 '교사 권한' 체크
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                // 로그인 완료된 상태
-                loginBtn.style.display = 'none';
-                logoutBtn.style.display = 'inline-flex';
-                userInfo.textContent = `${user.displayName}님 환영합니다.`;
-
-                // 🚨 핵심: 로그인한 사람이 선생님 이메일과 일치할 때만 교사 버튼 표시!
-                if (user.email === TEACHER_EMAIL) {
-                    teacherBtn.style.display = 'inline-flex';
-                } else {
-                    teacherBtn.style.display = 'none';
-                }
+        function selectSubject(subject) {
+            if (role === 'teacher') {
+                // 🌟 중요: 주소창 뒤에 과목 정보를 정확히 달고 이동하도록 교정 완료!
+                window.location.href = `teacher_monitor.html?subject=${encodeURIComponent(subject)}`;
             } else {
-                // 로그아웃 상태
-                loginBtn.style.display = 'inline-flex';
-                logoutBtn.style.display = 'none';
-                teacherBtn.style.display = 'none';
-                userInfo.textContent = "로그인이 필요합니다.";
+                window.location.href = `student_quiz.html?subject=${encodeURIComponent(subject)}`;
             }
-        });
+        }
     </script>
 </body>
 
